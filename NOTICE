@@ -1,0 +1,8 @@
+LedgerGate for ERPNext
+
+Copyright 2026 LedgerGate contributors.
+
+This product uses the Model Context Protocol Python SDK and Frappe/ERPNext public APIs.
+Project comparisons and acknowledgments appear in docs/comparison.md.
+No third-party implementation code has been incorporated into this initial repository.
+ERPNext, Frappe and Paperclip names identify compatible software; no affiliation or endorsement is implied.

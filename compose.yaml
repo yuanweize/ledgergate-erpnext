@@ -1,0 +1,32 @@
+x-common: &common
+  build:
+    context: .
+    target: production
+  image: ledgergate-erpnext:0.1.0
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  pids_limit: 64
+  mem_limit: 512m
+  restart: unless-stopped
+  volumes: ["ledgergate-state:/state"]
+services:
+  draft:
+    <<: *common
+    env_file: .env.draft
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  operator:
+    <<: *common
+    profiles: [operator]
+    env_file: .env.operator
+    command: ["serve-operator","--host","0.0.0.0","--port","8081"]
+    ports: ["127.0.0.1:8081:8081"]
+volumes:
+  ledgergate-state:

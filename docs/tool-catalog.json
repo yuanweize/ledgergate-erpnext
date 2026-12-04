@@ -1,0 +1,2419 @@
+{
+  "routine": [
+    {
+      "name": "find_customer",
+      "description": "Find customer. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "tax_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tax Id"
+          }
+        },
+        "title": "find_customerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_customer",
+      "description": "Create customer. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Party": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "party_type": {
+                "default": "Company",
+                "enum": [
+                  "Company",
+                  "Individual",
+                  "Partnership"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "group": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Group",
+                "type": "string"
+              },
+              "territory": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Territory"
+              },
+              "tax_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 140,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Id"
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "pattern": "^[A-Z]{3}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Currency"
+              }
+            },
+            "required": [
+              "name",
+              "group"
+            ],
+            "title": "Party",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Party"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_customerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_customer",
+      "description": "Update customer. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Party": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "party_type": {
+                "default": "Company",
+                "enum": [
+                  "Company",
+                  "Individual",
+                  "Partnership"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "group": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Group",
+                "type": "string"
+              },
+              "territory": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Territory"
+              },
+              "tax_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 140,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Id"
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "pattern": "^[A-Z]{3}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Currency"
+              }
+            },
+            "required": [
+              "name",
+              "group"
+            ],
+            "title": "Party",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_modified": {
+            "title": "Expected Modified",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/Party"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected_modified",
+          "data",
+          "source_id"
+        ],
+        "title": "update_customerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "find_supplier",
+      "description": "Find supplier. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "tax_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tax Id"
+          }
+        },
+        "title": "find_supplierArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_supplier",
+      "description": "Create supplier. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Party": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "party_type": {
+                "default": "Company",
+                "enum": [
+                  "Company",
+                  "Individual",
+                  "Partnership"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "group": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Group",
+                "type": "string"
+              },
+              "territory": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Territory"
+              },
+              "tax_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 140,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Id"
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "pattern": "^[A-Z]{3}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Currency"
+              }
+            },
+            "required": [
+              "name",
+              "group"
+            ],
+            "title": "Party",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Party"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_supplierArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_supplier",
+      "description": "Update supplier. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Party": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "party_type": {
+                "default": "Company",
+                "enum": [
+                  "Company",
+                  "Individual",
+                  "Partnership"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "group": {
+                "maxLength": 140,
+                "minLength": 1,
+                "title": "Group",
+                "type": "string"
+              },
+              "territory": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Territory"
+              },
+              "tax_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 140,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Id"
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "pattern": "^[A-Z]{3}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Currency"
+              }
+            },
+            "required": [
+              "name",
+              "group"
+            ],
+            "title": "Party",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_modified": {
+            "title": "Expected Modified",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/Party"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected_modified",
+          "data",
+          "source_id"
+        ],
+        "title": "update_supplierArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_billing_address",
+      "description": "Create billing address. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Address": {
+            "additionalProperties": false,
+            "properties": {
+              "party_type": {
+                "enum": [
+                  "Customer",
+                  "Supplier"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "line1": {
+                "title": "Line1",
+                "type": "string"
+              },
+              "city": {
+                "title": "City",
+                "type": "string"
+              },
+              "country": {
+                "title": "Country",
+                "type": "string"
+              },
+              "line2": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Line2"
+              },
+              "postal_code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Postal Code"
+              }
+            },
+            "required": [
+              "party_type",
+              "party",
+              "title",
+              "line1",
+              "city",
+              "country"
+            ],
+            "title": "Address",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Address"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_billing_addressArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_contact",
+      "description": "Create contact. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Contact": {
+            "additionalProperties": false,
+            "properties": {
+              "party_type": {
+                "enum": [
+                  "Customer",
+                  "Supplier"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "first_name": {
+                "title": "First Name",
+                "type": "string"
+              },
+              "last_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Last Name"
+              },
+              "email": {
+                "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                "title": "Email",
+                "type": "string"
+              }
+            },
+            "required": [
+              "party_type",
+              "party",
+              "first_name",
+              "email"
+            ],
+            "title": "Contact",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Contact"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_contactArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_invoices",
+      "description": "List invoices. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "start": {
+            "default": 0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "doctype"
+        ],
+        "title": "list_invoicesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_invoice",
+      "description": "Get invoice. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doctype",
+          "name"
+        ],
+        "title": "get_invoiceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_sales_invoice_draft",
+      "description": "Create sales invoice draft. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Invoice": {
+            "additionalProperties": false,
+            "properties": {
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "posting_date": {
+                "format": "date",
+                "title": "Posting Date",
+                "type": "string"
+              },
+              "due_date": {
+                "format": "date",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "conversion_rate": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Conversion Rate"
+              },
+              "lines": {
+                "items": {
+                  "$ref": "#/$defs/Line"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "title": "Lines",
+                "type": "array"
+              },
+              "expected_total": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Expected Total"
+              },
+              "tax_template": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Template"
+              },
+              "tax_basis": {
+                "maxLength": 500,
+                "minLength": 3,
+                "title": "Tax Basis",
+                "type": "string"
+              },
+              "billing_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Billing Address"
+              },
+              "supplier_invoice_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Number"
+              },
+              "supplier_invoice_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Date"
+              }
+            },
+            "required": [
+              "party",
+              "posting_date",
+              "due_date",
+              "currency",
+              "conversion_rate",
+              "lines",
+              "expected_total",
+              "tax_basis"
+            ],
+            "title": "Invoice",
+            "type": "object"
+          },
+          "Line": {
+            "additionalProperties": false,
+            "properties": {
+              "item_code": {
+                "title": "Item Code",
+                "type": "string"
+              },
+              "quantity": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Quantity"
+              },
+              "rate": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Rate"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              }
+            },
+            "required": [
+              "item_code",
+              "quantity",
+              "rate"
+            ],
+            "title": "Line",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Invoice"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_sales_invoice_draftArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_sales_invoice_draft",
+      "description": "Update sales invoice draft. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Invoice": {
+            "additionalProperties": false,
+            "properties": {
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "posting_date": {
+                "format": "date",
+                "title": "Posting Date",
+                "type": "string"
+              },
+              "due_date": {
+                "format": "date",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "conversion_rate": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Conversion Rate"
+              },
+              "lines": {
+                "items": {
+                  "$ref": "#/$defs/Line"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "title": "Lines",
+                "type": "array"
+              },
+              "expected_total": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Expected Total"
+              },
+              "tax_template": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Template"
+              },
+              "tax_basis": {
+                "maxLength": 500,
+                "minLength": 3,
+                "title": "Tax Basis",
+                "type": "string"
+              },
+              "billing_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Billing Address"
+              },
+              "supplier_invoice_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Number"
+              },
+              "supplier_invoice_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Date"
+              }
+            },
+            "required": [
+              "party",
+              "posting_date",
+              "due_date",
+              "currency",
+              "conversion_rate",
+              "lines",
+              "expected_total",
+              "tax_basis"
+            ],
+            "title": "Invoice",
+            "type": "object"
+          },
+          "Line": {
+            "additionalProperties": false,
+            "properties": {
+              "item_code": {
+                "title": "Item Code",
+                "type": "string"
+              },
+              "quantity": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Quantity"
+              },
+              "rate": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Rate"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              }
+            },
+            "required": [
+              "item_code",
+              "quantity",
+              "rate"
+            ],
+            "title": "Line",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_modified": {
+            "title": "Expected Modified",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/Invoice"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected_modified",
+          "data",
+          "source_id"
+        ],
+        "title": "update_sales_invoice_draftArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_purchase_invoice_draft",
+      "description": "Create purchase invoice draft. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Invoice": {
+            "additionalProperties": false,
+            "properties": {
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "posting_date": {
+                "format": "date",
+                "title": "Posting Date",
+                "type": "string"
+              },
+              "due_date": {
+                "format": "date",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "conversion_rate": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Conversion Rate"
+              },
+              "lines": {
+                "items": {
+                  "$ref": "#/$defs/Line"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "title": "Lines",
+                "type": "array"
+              },
+              "expected_total": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Expected Total"
+              },
+              "tax_template": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Template"
+              },
+              "tax_basis": {
+                "maxLength": 500,
+                "minLength": 3,
+                "title": "Tax Basis",
+                "type": "string"
+              },
+              "billing_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Billing Address"
+              },
+              "supplier_invoice_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Number"
+              },
+              "supplier_invoice_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Date"
+              }
+            },
+            "required": [
+              "party",
+              "posting_date",
+              "due_date",
+              "currency",
+              "conversion_rate",
+              "lines",
+              "expected_total",
+              "tax_basis"
+            ],
+            "title": "Invoice",
+            "type": "object"
+          },
+          "Line": {
+            "additionalProperties": false,
+            "properties": {
+              "item_code": {
+                "title": "Item Code",
+                "type": "string"
+              },
+              "quantity": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Quantity"
+              },
+              "rate": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Rate"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              }
+            },
+            "required": [
+              "item_code",
+              "quantity",
+              "rate"
+            ],
+            "title": "Line",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Invoice"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_purchase_invoice_draftArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_purchase_invoice_draft",
+      "description": "Update purchase invoice draft. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Invoice": {
+            "additionalProperties": false,
+            "properties": {
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "posting_date": {
+                "format": "date",
+                "title": "Posting Date",
+                "type": "string"
+              },
+              "due_date": {
+                "format": "date",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "conversion_rate": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Conversion Rate"
+              },
+              "lines": {
+                "items": {
+                  "$ref": "#/$defs/Line"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "title": "Lines",
+                "type": "array"
+              },
+              "expected_total": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Expected Total"
+              },
+              "tax_template": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Tax Template"
+              },
+              "tax_basis": {
+                "maxLength": 500,
+                "minLength": 3,
+                "title": "Tax Basis",
+                "type": "string"
+              },
+              "billing_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Billing Address"
+              },
+              "supplier_invoice_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Number"
+              },
+              "supplier_invoice_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Supplier Invoice Date"
+              }
+            },
+            "required": [
+              "party",
+              "posting_date",
+              "due_date",
+              "currency",
+              "conversion_rate",
+              "lines",
+              "expected_total",
+              "tax_basis"
+            ],
+            "title": "Invoice",
+            "type": "object"
+          },
+          "Line": {
+            "additionalProperties": false,
+            "properties": {
+              "item_code": {
+                "title": "Item Code",
+                "type": "string"
+              },
+              "quantity": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Quantity"
+              },
+              "rate": {
+                "anyOf": [
+                  {
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Rate"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              }
+            },
+            "required": [
+              "item_code",
+              "quantity",
+              "rate"
+            ],
+            "title": "Line",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_modified": {
+            "title": "Expected Modified",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/Invoice"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected_modified",
+          "data",
+          "source_id"
+        ],
+        "title": "update_purchase_invoice_draftArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "validate_invoice",
+      "description": "Validate invoice. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected Total"
+          }
+        },
+        "required": [
+          "doctype",
+          "name",
+          "expected_total"
+        ],
+        "title": "validate_invoiceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "generate_invoice_pdf",
+      "description": "Generate invoice pdf. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doctype",
+          "name"
+        ],
+        "title": "generate_invoice_pdfArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "submit_sales_invoice",
+      "description": "Prepare a frozen sales invoice submission request. No ERP submission until trusted operator approval and execution.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected Total"
+          },
+          "tax_basis": {
+            "title": "Tax Basis",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected_total",
+          "tax_basis",
+          "reason",
+          "source_id"
+        ],
+        "title": "submit_sales_invoiceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "submit_purchase_invoice",
+      "description": "Prepare purchase invoice submission; operator execution required.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected Total"
+          },
+          "tax_basis": {
+            "title": "Tax Basis",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected_total",
+          "tax_basis",
+          "reason",
+          "source_id"
+        ],
+        "title": "submit_purchase_invoiceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "send_invoice",
+      "description": "Prepare sending a submitted sales invoice; operator SMTP execution required.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "recipient": {
+            "title": "Recipient",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "recipient",
+          "reason",
+          "source_id"
+        ],
+        "title": "send_invoiceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_general_ledger",
+      "description": "Get general ledger. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_date",
+          "to_date"
+        ],
+        "title": "get_general_ledgerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_trial_balance",
+      "description": "Get trial balance. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "fiscal_year": {
+            "title": "Fiscal Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_date",
+          "to_date",
+          "fiscal_year"
+        ],
+        "title": "get_trial_balanceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_profit_and_loss",
+      "description": "Get profit and loss. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "fiscal_year": {
+            "title": "Fiscal Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_date",
+          "to_date",
+          "fiscal_year"
+        ],
+        "title": "get_profit_and_lossArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_balance_sheet",
+      "description": "Get balance sheet. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "fiscal_year": {
+            "title": "Fiscal Year",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_date",
+          "to_date",
+          "fiscal_year"
+        ],
+        "title": "get_balance_sheetArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_payment_entry_draft",
+      "description": "Create payment entry draft. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "$defs": {
+          "Payment": {
+            "additionalProperties": false,
+            "properties": {
+              "party_type": {
+                "enum": [
+                  "Customer",
+                  "Supplier"
+                ],
+                "title": "Party Type",
+                "type": "string"
+              },
+              "party": {
+                "title": "Party",
+                "type": "string"
+              },
+              "posting_date": {
+                "format": "date",
+                "title": "Posting Date",
+                "type": "string"
+              },
+              "paid_from": {
+                "title": "Paid From",
+                "type": "string"
+              },
+              "paid_to": {
+                "title": "Paid To",
+                "type": "string"
+              },
+              "paid_amount": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Paid Amount"
+              },
+              "received_amount": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Received Amount"
+              },
+              "source_exchange_rate": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Source Exchange Rate"
+              },
+              "target_exchange_rate": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "title": "Target Exchange Rate"
+              },
+              "reference_no": {
+                "title": "Reference No",
+                "type": "string"
+              },
+              "reference_date": {
+                "format": "date",
+                "title": "Reference Date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "party_type",
+              "party",
+              "posting_date",
+              "paid_from",
+              "paid_to",
+              "paid_amount",
+              "received_amount",
+              "source_exchange_rate",
+              "target_exchange_rate",
+              "reference_no",
+              "reference_date"
+            ],
+            "title": "Payment",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Payment"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "source_id"
+        ],
+        "title": "create_payment_entry_draftArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "reconcile_bank_transactions",
+      "description": "Find exact single-payment candidates or prepare a frozen bank reconciliation request. Actual allocation requires separate operator approval.",
+      "inputSchema": {
+        "properties": {
+          "bank_transaction": {
+            "title": "Bank Transaction",
+            "type": "string"
+          },
+          "payment_entry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Payment Entry"
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Id"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "bank_transaction"
+        ],
+        "title": "reconcile_bank_transactionsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "submit_payment_entry",
+      "description": "Prepare payment submission; operator execution required.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "reason",
+          "source_id"
+        ],
+        "title": "submit_payment_entryArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "submit_journal_entry",
+      "description": "Prepare balanced journal submission; operator execution required.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "reason",
+          "source_id"
+        ],
+        "title": "submit_journal_entryArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cancel_invoice",
+      "description": "Prepare cancellation of submitted invoice; operator execution required.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doctype",
+          "name",
+          "reason",
+          "source_id"
+        ],
+        "title": "cancel_invoiceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "delete_financial_document",
+      "description": "Deletion disabled by default; only drafts may be proposed for operator-approved deletion.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice",
+              "Payment Entry",
+              "Journal Entry"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doctype",
+          "name",
+          "reason",
+          "source_id"
+        ],
+        "title": "delete_financial_documentArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_proposal_status",
+      "description": "Get proposal status. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id"
+        ],
+        "title": "get_proposal_statusArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_pending_proposals",
+      "description": "List pending proposals. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_pending_proposalsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "validate_transaction",
+      "description": "Validate transaction. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "doctype": {
+            "enum": [
+              "Sales Invoice",
+              "Purchase Invoice",
+              "Payment Entry",
+              "Journal Entry"
+            ],
+            "title": "Doctype",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doctype",
+          "name"
+        ],
+        "title": "validate_transactionArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_execution_receipt",
+      "description": "Get execution receipt. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id"
+        ],
+        "title": "get_execution_receiptArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "reconcile_unknown_outcome",
+      "description": "Reconcile unknown outcome. Company-scoped; use stable source IDs for writes.",
+      "inputSchema": {
+        "properties": {
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id"
+        ],
+        "title": "reconcile_unknown_outcomeArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "operator": [
+    {
+      "name": "execute_frozen_operation",
+      "description": "Execute exactly one frozen operation after external human approval. The connector must enforce Ask first; do not expose credentials to agents.",
+      "inputSchema": {
+        "properties": {
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "request_hash": {
+            "title": "Request Hash",
+            "type": "string"
+          },
+          "reviewed_payload": {
+            "additionalProperties": true,
+            "title": "Reviewed Payload",
+            "type": "object"
+          }
+        },
+        "required": [
+          "operation_id",
+          "request_hash",
+          "reviewed_payload"
+        ],
+        "title": "execute_frozen_operationArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
