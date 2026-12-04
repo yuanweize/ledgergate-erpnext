@@ -11,7 +11,8 @@ def draft_watermark(data: bytes) -> bytes:
     if reader.is_encrypted:
         raise ValueError("Encrypted PDF cannot be watermarked")
     writer = PdfWriter()
-    for page in reader.pages:
+    for source_page in reader.pages:
+        page = writer.add_page(source_page)
         # Normalize rotated pages before placing the overlay.
         if page.rotation:
             page.transfer_rotation_to_content()
@@ -32,7 +33,6 @@ def draft_watermark(data: bytes) -> bytes:
         c.showPage()
         c.save()
         page.merge_page(PdfReader(overlay).pages[0])
-        writer.add_page(page)
     result = BytesIO()
     writer.write(result)
     return result.getvalue()

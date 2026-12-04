@@ -47,7 +47,7 @@ The service exposes Streamable HTTP at `/mcp`, with a separate bearer credential
 
 ## Tool catalog
 
-See [34 tools and permission policy](docs/tools.md), [generated machine-readable schemas](docs/tool-catalog.json), [deployment](docs/deployment.md), [Paperclip integration](docs/paperclip.md), [security model](docs/security-model.md), [ERPNext compatibility](docs/compatibility.md), and [comparison with alternatives](docs/comparison.md).
+See [34 tools and permission policy](docs/tools.md), [generated machine-readable schemas](docs/tool-catalog.json), [deployment](docs/deployment.md), [Paperclip integration](docs/paperclip.md), [security model](docs/security-model.md), [ERPNext compatibility](docs/compatibility.md), and [comparison with alternatives](docs/comparison.md), [verification evidence](docs/verification.md) and [staging acceptance checklist](docs/staging-acceptance.md).
 
 ## Approval and execution
 
