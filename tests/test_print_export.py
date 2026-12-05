@@ -116,3 +116,53 @@ def test_requires_dedicated_read_configuration(monkeypatch, tmp_path):
         monkeypatch.delenv(k, raising=False)
     with pytest.raises(ValueError,match="ERP_READ_USER"):
         PrintSettings.load()
+
+
+def test_quota_includes_receipt_and_orphan_staging(archive, monkeypatch):
+    import ledgergate.print_export as module
+
+    data = archive.erp.pdf("Sales Invoice", "INV-1", "Standard")
+    monkeypatch.setattr(archive.erp, "pdf", lambda *args: data)
+    monkeypatch.setattr(module, "_MAX_ARCHIVE", len(data))
+    with pytest.raises(ValueError, match="quota"):
+        archive.export("Sales Invoice", "INV-1", "r1")
+    orphan = archive.root / ".staging-orphan" / "partial"
+    orphan.mkdir(parents=True)
+    (orphan / "partial.pdf").write_bytes(b"x" * 2048)
+    monkeypatch.setattr(module, "_MAX_ARCHIVE", len(data) + 2048)
+    with pytest.raises(ValueError, match="quota"):
+        archive.export("Sales Invoice", "INV-1", "r1")
+    assert not list(archive.root.glob("*/receipt.json"))
+
+
+def test_slow_print_does_not_block_health(archive, monkeypatch):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    entered, release = threading.Event(), threading.Event()
+    real = archive.export
+
+    def slow(*args):
+        entered.set()
+        if not release.wait(5):
+            raise RuntimeError("health check failed to complete")
+        return real(*args)
+
+    monkeypatch.setattr(archive, "export", slow)
+    app = BearerASGI(create_print_server(archive).streamable_http_app(), archive.cfg.token)
+    headers = {"Authorization": "Bearer " + archive.cfg.token,
+               "Accept": "application/json, text/event-stream",
+               "Content-Type": "application/json"}
+    with TestClient(app, base_url="http://127.0.0.1:8082") as client:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            call = pool.submit(client.post, "/mcp", headers=headers, json={
+                "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                "params": {"name": "export_submitted_invoice_pdf",
+                    "arguments": {"doctype": "Sales Invoice", "name": "INV-1",
+                                  "expected_revision": "r1"}}})
+            try:
+                assert entered.wait(2)
+                assert pool.submit(client.get, "/health").result(timeout=2).status_code == 200
+            finally:
+                release.set()
+            assert not call.result(timeout=5).json()["result"].get("isError")

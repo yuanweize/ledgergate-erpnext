@@ -150,13 +150,6 @@ class PrintArchive:
                 raise ValueError("Unsupported PDF")
             if self.snapshot(doctype, name) != source:
                 raise ValueError("Invoice changed while rendering; export discarded")
-            if (
-                sum(p.stat().st_size for p in self.root.glob("*/*") if p.is_file())
-                + len(data)
-                > _MAX_ARCHIVE
-            ):
-                raise ValueError("Private archive quota reached")
-
             receipt = {
                 "artifact_id": artifact_id,
                 "resource_uri": "ledgergate://print/" + artifact_id,
@@ -169,6 +162,12 @@ class PrintArchive:
                 "tax_verified": False,
                 "sent": False,
             }
+            receipt_bytes = (canonical(receipt) + "\n").encode()
+            # Count retained orphan staging files as well as completed exports.
+            # Do not silently delete any archived material.
+            used = sum(p.stat().st_size for p in self.root.rglob("*") if p.is_file())
+            if used + len(data) + len(receipt_bytes) > _MAX_ARCHIVE:
+                raise ValueError("Private archive quota reached")
             # Staging directory and atomic rename: consumers never see a
             # partially written PDF/receipt pair.
             with tempfile.TemporaryDirectory(prefix=".staging-", dir=self.root) as tmp:
@@ -176,7 +175,7 @@ class PrintArchive:
                 stage.mkdir(mode=0o700)
                 for filename, payload in (
                     ("document.pdf", data),
-                    ("receipt.json", (canonical(receipt) + "\n").encode()),
+                    ("receipt.json", receipt_bytes),
                 ):
                     out = os.open(
                         stage / filename, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600

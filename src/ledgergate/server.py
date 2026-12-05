@@ -1,3 +1,4 @@
+import asyncio
 import hmac
 import os
 from datetime import date
@@ -398,13 +399,19 @@ def create_print_server(archive):
         transport_security=transport_settings(),
     )
 
+    operation_lock = asyncio.Lock()
+
+    async def run_io(fn, *args):
+        async with operation_lock:
+            return await asyncio.to_thread(fn, *args)
+
     @m.tool(
         description="Read the submitted invoice revision and financial summary.",
         annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                     idempotentHint=True, openWorldHint=True),
     )
-    def get_submitted_invoice_revision(doctype: InvoiceType, name: str):
-        return archive.snapshot(doctype, name)
+    async def get_submitted_invoice_revision(doctype: InvoiceType, name: str):
+        return await run_io(archive.snapshot, doctype, name)
 
     @m.tool(
         description="Export an exact submitted invoice revision to a private, immutable PDF artifact. "
@@ -412,12 +419,12 @@ def create_print_server(archive):
         annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                     idempotentHint=True, openWorldHint=True),
     )
-    def export_submitted_invoice_pdf(doctype: InvoiceType, name: str, expected_revision: str):
-        return archive.export(doctype, name, expected_revision)
+    async def export_submitted_invoice_pdf(doctype: InvoiceType, name: str, expected_revision: str):
+        return await run_io(archive.export, doctype, name, expected_revision)
 
     @m.resource("ledgergate://print/{artifact_id}", mime_type="application/pdf")
-    def get_export(artifact_id: str) -> bytes:
-        return archive.resource(artifact_id)
+    async def get_export(artifact_id: str) -> bytes:
+        return await run_io(archive.resource, artifact_id)
 
     @m.custom_route("/health", methods=["GET"])
     async def health(request):
