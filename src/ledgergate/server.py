@@ -384,3 +384,53 @@ def serve_operator(finance, operator, host, port, broker_name):
         limit_concurrency=8,
         proxy_headers=False,
     )
+
+def create_print_server(archive):
+    """Separate catalog, no financial mutations and no operator credentials."""
+    m = FastMCP(
+        "LedgerGate Print",
+        instructions="Export only submitted invoices from the configured company. "
+        "Read the authoritative revision first. Artifacts remain private. "
+        "No tax clearance, signing, submission or sending is performed.",
+        stateless_http=True,
+        json_response=True,
+        max_request_body_size=262144,
+        transport_security=transport_settings(),
+    )
+
+    @m.tool(
+        description="Read the submitted invoice revision and financial summary.",
+        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                    idempotentHint=True, openWorldHint=True),
+    )
+    def get_submitted_invoice_revision(doctype: InvoiceType, name: str):
+        return archive.snapshot(doctype, name)
+
+    @m.tool(
+        description="Export an exact submitted invoice revision to a private, immutable PDF artifact. "
+        "Does not modify ERPNext or transmit the invoice to a recipient.",
+        annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
+                                    idempotentHint=True, openWorldHint=True),
+    )
+    def export_submitted_invoice_pdf(doctype: InvoiceType, name: str, expected_revision: str):
+        return archive.export(doctype, name, expected_revision)
+
+    @m.resource("ledgergate://print/{artifact_id}", mime_type="application/pdf")
+    def get_export(artifact_id: str) -> bytes:
+        return archive.resource(artifact_id)
+
+    @m.custom_route("/health", methods=["GET"])
+    async def health(request):
+        return JSONResponse({"status": "ok", "mode": "print-only"})
+
+    return m
+
+
+def serve_print(archive, host, port):
+    import uvicorn
+
+    uvicorn.run(
+        BearerASGI(create_print_server(archive).streamable_http_app(), archive.cfg.token),
+        host=host, port=port, access_log=False, limit_concurrency=8,
+        proxy_headers=False,
+    )

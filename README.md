@@ -45,6 +45,12 @@ curl -fsS http://127.0.0.1:8080/health
 
 The service exposes Streamable HTTP at `/mcp`, with a separate bearer credential. A reverse proxy must provide HTTPS for remote access. The default published port is loopback-only. For stdio clients, inject environment variables through the client's secret facility and use `ledgergate stdio`.
 
+## Read-only invoice PDF exports
+
+The optional independent Print service exposes only two MCP tools: read the submitted invoice revision, then export that exact revision. It uses a dedicated read-only ERP identity, configured Print Format and template revision; never exposes draft or operator actions. It stores a private immutable PDF and receipt, checks company and revision before and after rendering, and reuses an existing exact export.
+
+See [Print service setup and Paperclip acceptance](docs/print-service.md). The existing 34-tool routine catalog is unchanged. The Print service has two independent tools and a protected PDF resource.
+
 ## Tool catalog
 
 See [34 tools and permission policy](docs/tools.md), [generated machine-readable schemas](docs/tool-catalog.json), [deployment](docs/deployment.md), [Paperclip integration](docs/paperclip.md), [security model](docs/security-model.md), [ERPNext compatibility](docs/compatibility.md), and [comparison with alternatives](docs/comparison.md), [verification evidence](docs/verification.md) and [staging acceptance checklist](docs/staging-acceptance.md).
