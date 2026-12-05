@@ -28,5 +28,18 @@ services:
     env_file: .env.operator
     command: ["serve-operator","--host","0.0.0.0","--port","8081"]
     ports: ["127.0.0.1:8081:8081"]
+  print:
+    <<: *common
+    profiles: [print]
+    env_file: .env.print
+    command: ["serve-print","--host","0.0.0.0","--port","8082"]
+    ports: ["127.0.0.1:8082:8082"]
+    volumes: ["ledgergate-print-state:/state"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 volumes:
   ledgergate-state:
+  ledgergate-print-state:
