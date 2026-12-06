@@ -166,3 +166,47 @@ def test_slow_print_does_not_block_health(archive, monkeypatch):
             finally:
                 release.set()
             assert not call.result(timeout=5).json()["result"].get("isError")
+
+def test_cancelled_print_keeps_io_serialized(archive, monkeypatch):
+    import threading
+
+    entered, release, second_entered = (
+        threading.Event(), threading.Event(), threading.Event()
+    )
+    original = archive.snapshot
+
+    def slow_export(*args):
+        entered.set()
+        if not release.wait(5):
+            raise RuntimeError("test release timed out")
+        return {"finished": True}
+
+    def next_snapshot(*args):
+        second_entered.set()
+        return original(*args)
+
+    monkeypatch.setattr(archive, "export", slow_export)
+    monkeypatch.setattr(archive, "snapshot", next_snapshot)
+    m = create_print_server(archive)
+
+    async def scenario():
+        first = asyncio.create_task(m.call_tool("export_submitted_invoice_pdf", {
+            "doctype": "Sales Invoice", "name": "INV-1", "expected_revision": "r1"}))
+        second = None
+        try:
+            assert await asyncio.to_thread(entered.wait, 2)
+            first.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await first
+            second = asyncio.create_task(m.call_tool("get_submitted_invoice_revision", {
+                "doctype": "Sales Invoice", "name": "INV-1"}))
+            assert not await asyncio.to_thread(second_entered.wait, 0.2)
+            release.set()
+            await asyncio.wait_for(second, 3)
+            assert second_entered.is_set()
+        finally:
+            release.set()
+            if second is not None and not second.done():
+                await asyncio.wait_for(second, 3)
+
+    asyncio.run(scenario())

@@ -402,8 +402,25 @@ def create_print_server(archive):
     operation_lock = asyncio.Lock()
 
     async def run_io(fn, *args):
-        async with operation_lock:
-            return await asyncio.to_thread(fn, *args)
+        await operation_lock.acquire()
+        try:
+            work = asyncio.create_task(asyncio.to_thread(fn, *args))
+        except BaseException:
+            operation_lock.release()
+            raise
+
+        def finish(task):
+            try:
+                # Observe failures even when the requesting client disconnected.
+                if not task.cancelled():
+                    task.exception()
+            finally:
+                operation_lock.release()
+
+        # Cancelling the MCP caller cannot cancel a running worker thread.
+        # Keep serialization until the worker has actually finished.
+        work.add_done_callback(finish)
+        return await asyncio.shield(work)
 
     @m.tool(
         description="Read the submitted invoice revision and financial summary.",
