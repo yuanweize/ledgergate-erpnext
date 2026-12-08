@@ -17,6 +17,9 @@ def main():
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8080)
     sub.add_parser("stdio")
+    pr = sub.add_parser("serve-print")
+    pr.add_argument("--host", default="127.0.0.1")
+    pr.add_argument("--port", type=int, default=8082)
     b = sub.add_parser("serve-operator")
     b.add_argument("--host", default="127.0.0.1")
     b.add_argument("--port", type=int, default=8081)
@@ -27,6 +30,12 @@ def main():
     q = sub.add_parser("close-unknown")
     q.add_argument("id")
     args = p.parse_args()
+    if args.cmd == "serve-print":
+        from .print_export import PrintArchive, PrintSettings
+        from .server import serve_print
+
+        cfg = PrintSettings.load()
+        return serve_print(PrintArchive(cfg.connect(), cfg), args.host, args.port)
     if args.cmd == "serve-operator":
         if os.getenv("LEDGERGATE_TRUST_EXTERNAL_APPROVAL_BROKER") != "1":
             raise SystemExit(
