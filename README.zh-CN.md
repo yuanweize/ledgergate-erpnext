@@ -2,6 +2,9 @@
 
 面向 AI Agent 的受控财务自动化 Gateway。它补充 Frappe 原生 MCP，不替代 ERPNext 会计引擎。
 
+<p align="center"><a href="docs/assets/trust-boundaries.svg"><img src="docs/assets/trust-boundaries.svg" width="100%" alt="Three independent LedgerGate services for routine drafts, approved operator actions and read-only PDF export"></a></p>
+<p align="center"><sub>根据源码绘制的三类独立权限边界，不包含客户、凭据或实际账务数据。</sub></p>
+
 - 34 个类型化业务工具，客户及供应商、采购销售发票、付款草稿、报表、银行对账、PDF 与执行审计。
 - 日常建档及草稿可自动执行，最终签发通过冻结申请及独立执行权限。
 - Paperclip 原生审批可选接入；默认使用可信操作员 CLI。外部代理模式依赖实际审批系统与隔离凭证，并非签名的人类审批证明。

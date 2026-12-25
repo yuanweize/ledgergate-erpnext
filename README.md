@@ -4,6 +4,9 @@
 
 > **Alpha / 0.1.0.** The 34-tool catalog is implemented. Fixture-based regression and MCP protocol tests are available. Production read-only compatibility has been exercised; live write, submission, banking, SMTP and external approval-broker acceptance require a disposable ERPNext test company and operator validation before production use.
 
+<p align="center"><a href="docs/assets/trust-boundaries.svg"><img src="docs/assets/trust-boundaries.svg" width="100%" alt="Three independent LedgerGate services for routine drafts, approved operator actions and read-only PDF export"></a></p>
+<p align="center"><sub>Source-derived credential boundaries; no ERP data, customer information or credentials are shown.</sub></p>
+
 ## Why LedgerGate?
 
 Frappe's native MCP is an excellent general-purpose interface. LedgerGate complements it with financial intent, document-state checks, decimal arithmetic, duplicate protection, a durable operation journal, frozen approval payloads and private PDF artifacts. It does not replace ERPNext's accounting engine, tax determination or permissions.
